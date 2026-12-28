@@ -9,7 +9,7 @@
 > the upstream documentation is accurate and fully applicable — see the
 > Documentation section of `instructions.md` for links.
 
-[Open Terminal](https://github.com/open-webui/open-terminal) is an API that lets an AI chat run commands, edit files, browse the web and use a desktop on a Linux machine. This package runs it in multi-user mode, generates its API key, and publishes that key so Open WebUI on the same server can connect without the user copying anything.
+[Open Terminal](https://github.com/open-webui/open-terminal) is an API that lets an AI chat run commands, edit files, browse the web and use a desktop on a Linux machine. This package runs it in multi-user mode and publishes a generated API key for dependent services.
 
 - **Upstream repo:** <https://github.com/open-webui/open-terminal>
 - **Wrapper repo:** <https://github.com/Start9Labs/open-terminal-startos>
@@ -55,12 +55,12 @@ Two volumes: one holds every workspace, the other only the API key.
 
 | Volume   | Mount Point | Purpose                                                                                                       |
 | -------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
-| `home`   | `/home`     | One directory per user, plus `/home/user`, the server's own home, where upstream keeps recent command logs    |
+| `home`   | `/home`     | Workspaces and `/home/user`, the server's own home, where upstream keeps recent command logs                  |
 | `public` | — (host)    | `credentials.json`, mounted read-only by dependent services; never mounted into Open Terminal's own container |
 
-**Only `/home` persists.** Everything else in the container, `/tmp` and system packages included, is reset whenever the service starts. The Linux accounts are reset too: upstream recreates one the next time its user connects and gives it the UID that owns its directory.
+**Only `/home` persists in the subcontainer.** Everything else in the container, `/tmp` and system packages included, is reset whenever the service starts. The Linux accounts are reset too: upstream recreates each account the next time its user connects and reuses the directory's UID if available.
 
-A user's directory is named after the first eight letters and digits of their Open WebUI user ID, with a `u` in front when that starts with a digit.
+Upstream derives each workspace directory name from the first eight alphanumeric characters of the Open WebUI user ID, lowercased and prefixed with `u` if it starts with a digit. IDs that map to the same name share that workspace.
 
 ## File Models
 
@@ -76,7 +76,7 @@ Open Terminal's own settings are delivered as environment variables, which it re
 
 ## Dependencies
 
-None. Open WebUI depends on this package, not the other way round.
+None.
 
 ## Network Access and Interfaces
 
@@ -92,7 +92,7 @@ The port is bound on the `api-multi` MultiHost. Open Terminal checks the key its
 
 ## Installation and First-Run Flow
 
-Init generates the API key, and the service then starts with nothing to set up. A workspace is created the first time each user connects.
+Init generates the API key, and the service then starts with nothing to set up. Workspaces are created as users connect.
 
 On every start, the `server-home` oneshot makes sure `/home/user` exists and belongs to the server. The volume hides the copy in the image, and the entrypoint exits without it.
 
@@ -104,9 +104,9 @@ One action, for the API key.
 
 Shows the key, or replaces it.
 
-- **When to run it:** to connect a client that isn't Open WebUI on this server, or to replace a key that leaked.
-- **What it changes:** nothing unless **Generate a new key** is on; then `credentials.json`.
-- **Cost:** none to show the key. Replacing it restarts Open Terminal, which ends running commands and open terminals. Open WebUI on this server restarts too, to pick up the new key.
+- **When to run it:** to connect a client manually or to replace a key that leaked.
+- **What it changes:** writes `credentials.json` if the key is missing or **Generate a new key** is on.
+- **Cost:** none to show an existing key. Replacing it restarts Open Terminal, which ends running commands and open terminals. Manually configured clients need the new key.
 - **Repeat safety:** showing the key is safe to repeat. Each replacement invalidates the previous key.
 - **Outputs:** the current key.
 
@@ -130,7 +130,7 @@ Both volumes are copied, `sdk.Backups.ofVolumes('home', 'public')`, less two reg
 
 - **Included:** every workspace, including tools users installed under their home directory, and the API key.
 - **Excluded:** each user's `~/.cache`, and upstream's logs of recent command output.
-- **Restore:** nothing to redo. The key is unchanged, so clients stay connected, and each workspace keeps the UID its files were stored under.
+- **Restore:** reinstates the saved API key and workspace ownership. Rotate the key again if restoring a backup made before a key replacement.
 
 ## Limitations and Differences
 
