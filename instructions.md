@@ -7,14 +7,14 @@
 ## What you get on StartOS
 
 - A Linux workspace that AI chats in **Open WebUI** can use: your models run commands, work with files, open websites and use a desktop there, and you can watch or do the same yourself beside the chat.
-- A separate workspace for each Open WebUI user, created the first time they connect.
+- Workspaces organized by Open WebUI user ID and created on first use.
 - An **API** interface for connecting Open WebUI and other apps. Open Terminal has no web page of its own.
 
 ## Getting set up
 
 1. In Open WebUI, open **Settings → Integrations** as an administrator and find **Machines**.
 2. If Open Terminal isn't listed, select **Add Machine**. Enter an address from Open Terminal's **API** interface that the Open WebUI server can reach. For HTTPS, choose an address whose certificate Open WebUI trusts. Paste the key from Open Terminal's **API Key** action and save.
-3. Open a chat in Open WebUI, click the cloud icon below the message box and choose the machine. Try asking your model to create a file listing today's date.
+3. Enable the connection in **Machines** if it is disabled. In an Open WebUI chat, click the cloud icon below the message box and choose the machine. Try asking your model to create a file listing today's date.
 
 Only Open WebUI admins can use the machine at first. To let other users in, edit the machine in **Machines** and choose who has access.
 
