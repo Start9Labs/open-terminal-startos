@@ -9,7 +9,7 @@ const dict = {
   'API Key': 5,
   'Show the key that apps need to connect to Open Terminal, or generate a new one.': 6,
   'Generate a new key': 7,
-  'Replace the key and restart Open Terminal, which ends running commands. Apps outside this server must be updated with the new key. Open WebUI on this server picks it up by itself.': 8,
+  'Replace the key and restart Open Terminal, which ends running commands. Update any manually configured client with the new key.': 8,
   'Anyone with this key can run commands in Open Terminal as any of its users. Give it only to apps you trust.': 9,
 } as const
 

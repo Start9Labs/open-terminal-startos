@@ -10,7 +10,7 @@ export default {
     5: 'Clave de API',
     6: 'Muestra la clave que las aplicaciones necesitan para conectarse a Open Terminal, o genera una nueva.',
     7: 'Generar una clave nueva',
-    8: 'Reemplaza la clave y reinicia Open Terminal, lo que termina los comandos en ejecución. Las aplicaciones fuera de este servidor deben actualizarse con la clave nueva. Open WebUI en este servidor la obtiene por sí solo.',
+    8: 'Reemplaza la clave y reinicia Open Terminal, lo que termina los comandos en ejecución. Actualiza los clientes configurados manualmente con la clave nueva.',
     9: 'Cualquiera que tenga esta clave puede ejecutar comandos en Open Terminal como cualquiera de sus usuarios. Dásela solo a aplicaciones de confianza.',
   },
   de_DE: {
@@ -22,7 +22,7 @@ export default {
     5: 'API-Schlüssel',
     6: 'Zeigt den Schlüssel an, den Apps zum Verbinden mit Open Terminal benötigen, oder erzeugt einen neuen.',
     7: 'Neuen Schlüssel erzeugen',
-    8: 'Ersetzt den Schlüssel und startet Open Terminal neu, wodurch laufende Befehle beendet werden. Apps außerhalb dieses Servers müssen den neuen Schlüssel erhalten. Open WebUI auf diesem Server übernimmt ihn von selbst.',
+    8: 'Ersetzt den Schlüssel und startet Open Terminal neu, wodurch laufende Befehle beendet werden. Trage den neuen Schlüssel in allen manuell konfigurierten Clients ein.',
     9: 'Wer diesen Schlüssel hat, kann in Open Terminal Befehle als jeder seiner Benutzer ausführen. Gib ihn nur an Apps weiter, denen du vertraust.',
   },
   pl_PL: {
@@ -34,7 +34,7 @@ export default {
     5: 'Klucz API',
     6: 'Pokazuje klucz, którego aplikacje potrzebują do połączenia z Open Terminal, lub generuje nowy.',
     7: 'Wygeneruj nowy klucz',
-    8: 'Zastępuje klucz i uruchamia ponownie Open Terminal, co kończy działające polecenia. Aplikacje spoza tego serwera trzeba zaktualizować nowym kluczem. Open WebUI na tym serwerze pobierze go samodzielnie.',
+    8: 'Zastępuje klucz i uruchamia ponownie Open Terminal, co kończy działające polecenia. Wprowadź nowy klucz we wszystkich ręcznie skonfigurowanych klientach.',
     9: 'Każdy, kto ma ten klucz, może uruchamiać polecenia w Open Terminal jako dowolny z jego użytkowników. Udostępniaj go tylko zaufanym aplikacjom.',
   },
   fr_FR: {
@@ -46,7 +46,7 @@ export default {
     5: 'Clé API',
     6: 'Affiche la clé dont les applications ont besoin pour se connecter à Open Terminal, ou en génère une nouvelle.',
     7: 'Générer une nouvelle clé',
-    8: 'Remplace la clé et redémarre Open Terminal, ce qui met fin aux commandes en cours. Les applications extérieures à ce serveur doivent recevoir la nouvelle clé. Open WebUI sur ce serveur la récupère de lui-même.',
+    8: 'Remplace la clé et redémarre Open Terminal, ce qui met fin aux commandes en cours. Renseignez la nouvelle clé dans tous les clients configurés manuellement.',
     9: "Toute personne disposant de cette clé peut exécuter des commandes dans Open Terminal en tant que n'importe lequel de ses utilisateurs. Ne la donnez qu'à des applications de confiance.",
   },
 } satisfies Record<string, LangDict>

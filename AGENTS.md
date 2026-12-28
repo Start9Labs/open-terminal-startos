@@ -8,4 +8,4 @@ bare clone with no workspace, the full guide is at <https://docs.start9.com/pack
 
 ## This repo
 
-- **`open-webui-startos` imports `apiHostId` and `apiPort` from `startos/utils.ts`, and reads `credentials.json` on the `public` volume.** Renaming either, or the `primary` daemon it names as a health check, breaks that package.
+- **Keep the dependency contract stable:** `apiHostId` and `apiPort` in `startos/utils.ts`, the `primary` daemon ID, and the `apiKey` field of `credentials.json` on the `public` volume.

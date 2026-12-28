@@ -9,7 +9,7 @@ const inputSpec = InputSpec.of({
   rotate: Value.toggle({
     name: i18n('Generate a new key'),
     description: i18n(
-      'Replace the key and restart Open Terminal, which ends running commands. Apps outside this server must be updated with the new key. Open WebUI on this server picks it up by itself.',
+      'Replace the key and restart Open Terminal, which ends running commands. Update any manually configured client with the new key.',
     ),
     default: false,
   }),
