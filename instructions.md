@@ -14,9 +14,9 @@
 
 1. Install and start **Open WebUI**, and create your admin account there if you haven't.
 2. In Open WebUI, run the **Configure Open Terminal** action and turn on **Connect Open Terminal on this server**. The address and key are filled in for you.
-3. Open a chat in Open WebUI, select **Open Terminal** as the machine, and ask your model to do something, such as "create a file listing today's date".
+3. Open a chat in Open WebUI, click the cloud icon below the message box, choose **Open Terminal**, and ask your model to do something, such as "create a file listing today's date".
 
-Only Open WebUI admins can use Open Terminal at first. To let other users in, open **Settings → Integrations** in Open WebUI's **Admin** section, edit the **Open Terminal** machine, and choose who has access.
+Only Open WebUI admins can use Open Terminal at first. To let other users in, open **Settings → Integrations** in Open WebUI, edit the **Open Terminal** machine, and choose who has access.
 
 > Give access only to people you trust. Workspaces keep everyone's files apart in everyday use, but they share one machine, and a determined user could reach another's files. Commands can also reach the internet and your local network.
 
